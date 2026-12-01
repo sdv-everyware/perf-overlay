@@ -1,0 +1,44 @@
+// everyware_perf_overlay: a box on top of a harry app's screen with the frames a second, the CPU
+// time and the memory. It sits in the channel between the app's reducer and its looper: no node
+// in a design, no change in harry.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+rust_defaults {
+    name: "everyware_perf_overlay_defaults",
+    crate_name: "everyware_perf_overlay",
+    crate_root: "src/lib.rs",
+    srcs: ["src/*.rs"],
+    // harry's framework crates are visible to //vendor
+    rustlibs: [
+        // the entries a frame is made of, and their styles
+        "libdisplay_list",
+        "libhar_types",
+        "libsquoosh",
+        // the looper's messages and the listener of its touches
+        "libhar_platform_api",
+        // the kernel's clock tick rate (sysconf)
+        "liblibc",
+        "liblog_rust",
+    ],
+    host_supported: true,
+    vendor_available: true,
+    // an app in an APEX links it (min_sdk 35 there)
+    min_sdk_version: "29",
+}
+
+rust_library {
+    name: "libeveryware_perf_overlay",
+    defaults: ["everyware_perf_overlay_defaults"],
+    visibility: ["//visibility:public"],
+}
+
+// All of it on the host: the numbers on texts of /proc, the entries, the gesture, and a frame's
+// way through the overlay.
+rust_test_host {
+    name: "everyware_perf_overlay_test",
+    defaults: ["everyware_perf_overlay_defaults"],
+    test_suites: ["general-tests"],
+}
