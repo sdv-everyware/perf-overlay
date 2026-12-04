@@ -24,7 +24,7 @@ rust_defaults {
         "liblog_rust",
     ],
     host_supported: true,
-    vendor_available: true,
+    product_available: true,
     // an app in an APEX links it (min_sdk 35 there)
     min_sdk_version: "29",
 }
